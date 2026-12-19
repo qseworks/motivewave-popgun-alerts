@@ -1,0 +1,8 @@
+/build/
+/dist/
+*.class
+*.jar
+*.pdf
+*.zip
+*.txt
+.DS_Store
