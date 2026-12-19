@@ -1,16 +1,18 @@
 # Popgun Alerts for MotiveWave
 
-A price overlay that marks a completed inside–outside pattern, draws the outside bar’s range and signals the **first later close** beyond either edge. The setup has no direction. The study runs on its own and never places orders.
+Popgun Alerts marks a completed inside–outside pattern and draws the outside bar’s range. The setup stays neutral until the **first later close** above the high or below the low. This standalone price overlay never places orders.
+
+**[Download PopgunAlerts.jar](https://github.com/qseworks/motivewave-popgun-alerts/releases/download/v1.0.0/PopgunAlerts.jar)** · [v1.0.0 release notes](https://github.com/qseworks/motivewave-popgun-alerts/releases/tag/v1.0.0) · [Installation](#install-and-alerts)
 
 ![Two neutral gold setups with a later teal confirmation above 108 and a later red confirmation below 98](docs/popgun-example.png)
 
-*The study drew the ranges and markers on [invented one-minute bars](test/POPGUN_SYNTHETIC.csv). The first wick crosses both edges. The next close sits on 108. Neither confirms. The close at 109 does.*
+*The study drew the ranges and markers on [invented one-minute bars](test/POPGUN_SYNTHETIC.csv). At 09:33 the candle trades beyond both edges but closes inside. The next candle closes exactly at 108. Only the 09:35 close at 109 confirms the break.*
 
-[Install and alerts](#install-and-alerts) · [Settings](#settings) · [Pattern rules](#pattern-rules) · [Replay](#check-it-in-replay) · [Build and tests](#build-and-tests)
+[Settings](#settings) · [Pattern rules](#pattern-rules) · [Replay](#check-it-in-replay) · [Build and tests](#build-and-tests)
 
 ## Install and alerts
 
-Tested on **MotiveWave 7.1.7 for macOS**. Use the supplied `PopgunAlerts.jar` or [build it locally](#build-and-tests). The repository contains source. The compiled JAR is a separate deliverable.
+Tested on **MotiveWave 7.1.7 for macOS**. Get the [ready-to-import JAR](https://github.com/qseworks/motivewave-popgun-alerts/releases/download/v1.0.0/PopgunAlerts.jar) from [release v1.0.0](https://github.com/qseworks/motivewave-popgun-alerts/releases/tag/v1.0.0) or [build it locally](#build-and-tests). The JAR is the only file you need to install.
 
 1. In a price chart open **Study → All Studies**. On the tested Mac, **⌘T** opens the same dialog.
 2. Select **Import → Add**, choose `PopgunAlerts.jar` and click **Import**. Search for **Popgun Alerts**. Both **Overlay** and **Signal** should be checked.
@@ -60,7 +62,7 @@ Jeffrey Kennedy’s *The Best of Trader’s Classroom*, “Popguns,” printed p
 
 ## Check it in replay
 
-Use a separate unsaved time chart. Set **View → Replay Mode** to **Window** in the replay settings. Choose a start time before a visible confirmation. Use **Forward** to advance one bar at a time. The setup should remain neutral until the first qualifying candle closes. Rewind to see the later marker disappear. Leave trading controls untouched.
+Use a separate unsaved time chart. Open **View → Replay Mode**. In replay settings, set **Replay Link** to **Window**. Choose a start time before a visible confirmation. Use **Forward** to advance one bar at a time. The setup should remain neutral until the first qualifying candle closes. Rewind to see the later marker disappear. Leave trading controls untouched.
 
 For a deterministic check, the [CSV](test/POPGUN_SYNTHETIC.csv) is read directly by the SDK test. Times identify **bar starts in UTC**. No market-data import is required.
 
@@ -92,7 +94,7 @@ The first command validates the archive and runs the detector tests before writi
 | [SDK](test/popgun/StudyTest.java) | 78 checks passed. The test loads the JAR’s public study class and descriptors. It uses SDK SettingsBase with simulated series, clock, signal and drawing contexts. It rejects reads of future or forming prices and checks actual marker pixels. |
 | Desktop | Imported via All Studies. Both directions appeared in history, with no historical popups. On a separate untitled daily chart, window-only replay produced one upside popup at the confirming close. Two further tick steps produced no repeat. Rewind removed the triangle. Replaying the same close redrew it without a second popup. |
 
-The SDK harness can observe a signal submission on a fresh replay pass. A repeat desktop popup is not guaranteed. Both directions reached the simulated SDK signal handler. The desktop downside popup, live-feed notifications, sound, email, other operating systems and non-time bars were not tested. No trading performance is implied.
+The SDK harness can observe a signal submission on a fresh replay pass. A repeat desktop popup is not guaranteed. Both directions reached the simulated SDK signal handler. Desktop testing did not cover the downside popup, live-feed notifications, sound, email, other operating systems or non-time bars. No trading performance is implied.
 
 The tested build used `javac 26.0.2.1 --release 25` with lint warnings treated as errors. The desktop library emitted native-access and time-zone warnings during headless tests. The JAR contains only the manifest and study classes. Other JDK builds may produce different bytes.
 
