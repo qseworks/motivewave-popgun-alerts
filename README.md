@@ -12,7 +12,7 @@ Popgun Alerts marks a completed inside–outside pattern and draws the outside b
 
 ## Install and alerts
 
-Tested on **MotiveWave 7.1.7 for macOS**. Get the [ready-to-import JAR](https://github.com/qseworks/motivewave-popgun-alerts/releases/download/v1.0.0/PopgunAlerts.jar) from [release v1.0.0](https://github.com/qseworks/motivewave-popgun-alerts/releases/tag/v1.0.0) or [build it locally](#build-and-tests). The JAR is the only file you need to install.
+Tested on **MotiveWave 7.1.7 for macOS**. Get the [ready-to-import JAR](https://github.com/qseworks/motivewave-popgun-alerts/releases/download/v1.0.0/PopgunAlerts.jar) from [release v1.0.0](https://github.com/qseworks/motivewave-popgun-alerts/releases/tag/v1.0.0) or [build it locally](#build-and-tests). The JAR is the only file you need to install. For **Study → qseworks → Popgun Alerts**, use the local build. The published v1.0.0 JAR uses the original menu.
 
 1. In a price chart open **Study → All Studies**. On the tested Mac, **⌘T** opens the same dialog.
 2. Select **Import → Add**, choose `PopgunAlerts.jar` and click **Import**. Search for **Popgun Alerts**. Both **Overlay** and **Signal** should be checked.
@@ -91,8 +91,8 @@ The first command validates the archive and runs the detector tests before writi
 | Verification | Observed result |
 | --- | --- |
 | [Detector](test/popgun/PopgunTest.java) | 41,165 checks passed. An independent scan agreed after each of 3,000 history prefixes. Cases include ties, both directions, intervening wicks, overlaps, expiry, invalid prices and the manual filter. |
-| [SDK](test/popgun/StudyTest.java) | 78 checks passed. The test loads the JAR’s public study class and descriptors. It uses SDK SettingsBase with simulated series, clock, signal and drawing contexts. It rejects reads of future or forming prices and checks actual marker pixels. |
-| Desktop | Imported via All Studies. Both directions appeared in history, with no historical popups. On a separate untitled daily chart, window-only replay produced one upside popup at the confirming close. Two further tick steps produced no repeat. Rewind removed the triangle. Replaying the same close redrew it without a second popup. |
+| [SDK](test/popgun/StudyTest.java) | 79 checks passed, including the `qseworks` menu. The test loads the JAR’s public study class and descriptors. It uses SDK SettingsBase with simulated series, clock, signal and drawing contexts. It rejects reads of future or forming prices and checks actual marker pixels. |
+| Desktop before the menu change | Imported via All Studies. Both directions appeared in history, with no historical popups. On a separate untitled daily chart, window-only replay produced one upside popup at the confirming close. Two further tick steps produced no repeat. Rewind removed the triangle. Replaying the same close redrew it without a second popup. |
 
 The SDK harness can observe a signal submission on a fresh replay pass. A repeat desktop popup is not guaranteed. Both directions reached the simulated SDK signal handler. Desktop testing did not cover the downside popup, live-feed notifications, sound, email, other operating systems or non-time bars. No trading performance is implied.
 
@@ -100,7 +100,7 @@ The tested build used `javac 26.0.2.1 --release 25` with lint warnings treated a
 
 | Tested file | SHA-256 |
 | --- | --- |
-| PopgunAlerts.jar | `5397a59daa7db7ea8577c7cdc78b3134f62bc438508285ebfe50169a5566bfae` |
+| PopgunAlerts.jar (local build) | `bebbbe9c466d7d0f12910b567b7aa3be8627739f094d8a59e7d218a6706f8d1c` |
 | Installed mwave_sdk.jar | `e38e24e53890ffa0bc4eefb4c956f1c4a7a112bb6354de58bbc17a5751bdea30` |
 
 ## MotiveWave references

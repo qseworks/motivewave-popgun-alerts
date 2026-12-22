@@ -21,7 +21,7 @@ import popgun.Popgun.Rules;
 import popgun.Popgun.Side;
 
 @StudyHeader(namespace="local.popgun", id="POPGUN_ALERTS", name="Popgun Alerts",
-    label="Popgun", menu="Price Patterns", overlay=true, signals=true, supportsBarUpdates=false,
+    label="Popgun", menu="qseworks", overlay=true, signals=true, supportsBarUpdates=false,
     desc="A diamond marks the completed inside–outside setup. A triangle marks the first "
         + "later close above or below its range. Configure notifications on the Signals tab.")
 public class PopgunAlerts extends Study {

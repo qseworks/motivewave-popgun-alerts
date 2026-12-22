@@ -126,6 +126,7 @@ final class StudyTest {
     Study direct = clazz.getConstructor().newInstance();
     direct.initialize(defaults);
     var h = clazz.getAnnotation(StudyHeader.class);
+    check("qseworks".equals(h.menu()), "study menu");
     check(h.overlay() && h.signals() && !h.strategy() && h.name().equals("Popgun Alerts"), "header");
     var rd = direct.getRuntimeDescriptor();
     check(rd.getSignals().size() == 2 && rd.getSignal(Side.UP) != null && rd.getSignal(Side.DOWN) != null,
